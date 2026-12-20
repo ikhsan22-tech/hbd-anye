@@ -128,7 +128,7 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
 
 <main>
   <section class="hero">
-    <div class="bubble" id="bubble" aria-live="polite">Hai Anye! Colek aku dong 🎀</div>
+    <div class="bubble" id="bubble" aria-live="polite">Hai Anye! senggol aku dong 🎀</div>
 
     <svg class="bunny" id="bunny" viewBox="0 0 200 210" role="button" tabindex="0" aria-label="Kelinci lucu, ketuk untuk menyapa">
       <!-- ears -->
@@ -168,15 +168,15 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
 
   <section class="name" aria-label="Kartu nama">
     <small>Kartu spesial untuk</small>
-    <h1>Stranye Ingrid Soselisa</h1>
-    <span class="nick">dipanggil Anye 🌷</span>
+    <h1>Stranye Ingrid Soselisa🌷</h1>
+    <span class="nick">dari ikhsan 😊</span>
   </section>
 
   <button class="btn" id="openBtn" type="button">Buka surat kecil 💌</button>
   <div class="letter" id="letter" hidden></div>
 
   <section class="card">
-    <h2>Ramalan manis hari ini 🔮</h2>
+    <h2>Ramalan hari ini 🔮</h2>
     <p class="fortune" id="fortune">Tekan tombol di bawah, Anye!</p>
     <button class="btn alt" id="fortuneBtn" type="button">Lihat ramalanku</button>
   </section>
@@ -187,7 +187,7 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
     <p class="hint" style="margin:0">tiap ketuk kelinci = 1 hati</p>
   </section>
 
-  <p class="foot">Dibuat dengan penuh sayang 🎀</p>
+  <p class="foot">Dibuat dengan penuh perhatian 🎀</p>
 </main>
 
 <div class="toast" id="toast" role="status"></div>
@@ -199,15 +199,17 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
 
   var sapaan = [
     "Hai Anye! Kamu lucu banget hari ini 🎀",
-    "Hihi, geli tau! 🌸",
+    "happy birthdayy anyee! 🌸",
     "Anye, jangan lupa senyum ya 😊",
     "Kamu tuh manis kayak stroberi 🍓",
     "Semangat terus, Anye! ✨",
-    "Peluk virtual untukmu 🤗",
-    "Hari ini kamu pasti hebat 💖",
-    "Anye cantik, Anye pintar! 🌷",
+    "Peluk virtual untuk anyee 🤗",
+    "Hari ini kamu hebat 💖",
+    "Anyee cantik, Anye pintar! 🌷",
     "Mau es krim bareng? 🍦",
-    "Aku sayang Anye! 💗"
+    "Aku sayang Anye! 💗",
+    "i love youu anyee!💖",
+
   ];
   var ramalan = [
     "Hari ini ada kejutan manis menunggumu 🍬",
@@ -217,13 +219,16 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
     "Hal yang kamu tunggu sebentar lagi datang ✨",
     "Kamu bakal ketemu orang yang baik hati 🌷",
     "Jajan enak sedang menuju ke arahmu 🍰",
-    "Semua usahamu bakal terbayar, percaya deh 💪"
+    "Semua usahamu bakal terbayar, percaya deh 💪",
+    "aku ramal saat ini pasti ada cowo yg suka sama kamu, tapi kamu gak🌈"
   ];
   var surat =
 "Hai Anye! 🌷\n\n" +
-"Kamu tuh lucu banget, tau nggak? Senyummu bikin hari orang di sekitarmu jadi lebih cerah.\n\n" +
-"Semoga hari-harimu penuh es krim, tawa, dan hal-hal manis yang bikin kamu senyum sendiri.\n\n" +
-"Jangan lupa makan, minum air, dan istirahat ya. Kamu hebat, dan kamu disayang! 💖";
+"Kamu tuh lucu banget, tau nggak? Senyummu bikin hari orang di sekitarmu jadi lebih cerah, termasuk aku 🌈 \n\n" +
+"Semoga hari-harimu penuh kebahagian, tawa, dan hal-hal manis yang bikin kamu senyum sendiri.\n\n" +
+"Jangan lupa makan, minum air, dan istirahat yg banyak yaa. Kamu wanita hebat, dan kamu selalu di sayang! jangan pernah ngerasa sendiri terus yah 💖\n\n" +
+"happy birthday anyee✨ Di hari spesialmu ini, aku cuma mau bilang makasih sudah bertahan, bertumbuh, dan jadi versi terbaik dari dirimu sampai hari ini. Kamu mungkin nggak selalu sadar, tapi kehadiranmu dan cara kamu memperlakukan orang di sekitarmu punya dampak yang manis banget.💗\n\n" + 
+"Semoga di usia yang baru ini, hidup selalu memperlakukan anye dengan lembut,🎀 semua hal yang bikin kamu cemas perlahan mereda, dan setiap mimpi yang diam-diam kamu simpan bisa mulai terwujud.✨ Jangan lupa sayangi dirimu sendiri, kurangi jugaa ovt mu yaa,anyee pantas dapat semua hal baik yang datang.💖"
 
   var hearts = 0;
   try { hearts = parseInt(localStorage.getItem('annye-hearts') || '0', 10) || 0; } catch (e) {}

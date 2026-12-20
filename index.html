@@ -130,7 +130,7 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
   border-radius:999px;padding:6px 14px;cursor:pointer;touch-action:manipulation
 }
 .close:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.deck{position:relative;width:min(84vw,330px);height:min(62vh,470px);height:min(62dvh,470px);touch-action:none;margin-top:6px}
+.deck{position:relative;width:min(84vw,330px);height:min(58vh,460px);height:min(58dvh,460px);touch-action:none;margin-top:6px;margin-bottom:30px}
 .pcard{
   position:absolute;inset:0;background:var(--card);border:3px solid var(--pink);border-radius:20px;padding:10px 10px 6px;
   display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 0 var(--pink);will-change:transform;
@@ -150,6 +150,17 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
 }
 .snd{font:inherit;font-size:18px;border:0;background:var(--lilac);color:var(--ink);border-radius:999px;padding:2px 12px;cursor:pointer;touch-action:manipulation}
 .badge-play{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;font-size:14px;padding:3px 10px}
+.swipe-hint{
+  display:flex;align-items:center;justify-content:center;gap:10px;max-width:92vw;text-align:center;
+  background:var(--card);color:var(--ink);border:3px solid var(--pink);border-radius:999px;
+  padding:7px 16px;font-size:15px;font-weight:600;box-shadow:0 4px 0 var(--pink)
+}
+.swipe-hint .ar{display:inline-block;font-size:20px;animation:nudgeL 1.2s ease-in-out infinite}
+.swipe-hint .ar.r{animation-name:nudgeR}
+@keyframes nudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+@keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.pcard.wiggle{animation:wiggle 1.3s ease-in-out .5s 1}
+@keyframes wiggle{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(26px) rotate(4deg)}60%{transform:translateX(-26px) rotate(-4deg)}}
 .album-nav{display:flex;align-items:center;gap:16px}
 .album-nav .btn{font-size:18px;padding:10px 22px}
 .album-count{font-size:18px;font-weight:600;min-width:64px;text-align:center}
@@ -243,7 +254,7 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
     <button class="close" id="albumClose" type="button">Tutup ✕</button>
   </div>
   <div class="deck" id="deck"></div>
-  <p class="hint">geser kartunya ke kiri atau kanan 👉</p>
+  <div class="swipe-hint"><span class="ar l">👈</span><span>geser kartunya kiri atau kanan</span><span class="ar r">👉</span></div>
   <div class="album-nav">
     <button class="btn alt" id="prevBtn" type="button" aria-label="Kartu sebelumnya">◀</button>
     <span class="album-count" id="albumCount">1 / 1</span>
@@ -292,10 +303,9 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
 "Semoga di usia yang baru ini, hidup selalu memperlakukan anye dengan lembut,🎀 semua hal yang bikin kamu cemas perlahan mereda, dan setiap mimpi yang diam-diam kamu simpan bisa mulai terwujud.✨ Jangan lupa sayangi dirimu sendiri, kurangi jugaa ovt mu yaa,anyee pantas dapat semua hal baik yang datang.💖"
 
   var hearts = 0;
-  try { hearts = parseInt(localStorage.getItem('annye-hearts') || '0', 10) || 0; } catch (e) {}
   render();
 
-  function render(){ count.textContent = hearts + ' 💗'; albumCard.hidden = hearts < 100; }
+  function render(){ count.textContent = hearts + ' 💗'; albumCard.hidden = hearts < 50; }
   function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
 
   function showToast(t){
@@ -325,15 +335,14 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
     bubble.textContent = pick(sapaan);
     spawn(x, y, 4);
     hearts++; render();
-    try { localStorage.setItem('annye-hearts', String(hearts)); } catch (e) {}
     if (hearts === 10) showToast('10 hati! Kamu rajin banget 🥰');
     if (hearts === 25) showToast('25 hati! Hadiah peluk 🤗');
-    if (hearts === 50) showToast('50 hati! Anye juara 🏆');
-    if (hearts === 100){
-      showToast('100 hati! Kamu paling manis sedunia 👑');
+    if (hearts === 50){
+      showToast('50 hati! Anye juara 🏆');
       spawn(window.innerWidth / 2, window.innerHeight / 2, 12);
       setTimeout(openAlbum, 2000);
     }
+    if (hearts === 100) showToast('100 hati! Kamu paling manis sedunia 👑');
   }
   bunny.addEventListener('click', tapBunny);
   bunny.addEventListener('keydown', function(e){
@@ -456,7 +465,8 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
     for (var k = 2; k >= 0; k--){
       var pos = mod(idx + k, n);
       var c = makeCard(items[pos], pos, k);
-      if (k === 0 && entering) c.classList.add('enter');
+      if (k === 0 && entering === 'wiggle') c.classList.add('wiggle');
+      else if (k === 0 && entering) c.classList.add('enter');
       deck.appendChild(c);
     }
     albumCount.textContent = (idx + 1) + ' / ' + n;
@@ -469,6 +479,7 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
   function attachDrag(el, vid){
     el.addEventListener('pointerdown', function(e){
       if (locked) return;
+      el.classList.remove('wiggle', 'enter');
       drag = {x:e.clientX, y:e.clientY, t:Date.now(), dx:0, dy:0};
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
       el.style.transition = 'none';
@@ -518,7 +529,7 @@ main{max-width:460px;margin:0 auto;padding:18px 18px 48px;display:flex;flex-dire
     idx = 0; locked = false; drag = null;
     album.hidden = false;
     document.body.style.overflow = 'hidden';
-    renderDeck(true);
+    renderDeck('wiggle');
   }
   function closeAlbum(){
     album.hidden = true;
